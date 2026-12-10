@@ -1,0 +1,442 @@
+/* =========================================================
+   Dummy data for the form. Later this can come from an API.
+   Each item has an id (sent to the backend) and ar/en labels.
+   ========================================================= */
+window.DK = window.DK || {};
+
+DK.data = {
+  // Brands and models from "Car_Brand_and_models.xlsx".
+  // Brands with an empty models list only offer "Other model" (customer types it).
+  brands: [
+    { id: "toyota", ar: "تويوتا", en: "Toyota", models: ["Corolla", "Fortuner", "Yaris", "Rush", "Belta"] },
+    { id: "nissan", ar: "نيسان", en: "Nissan", models: ["Sunny", "Sentra", "Qashqai", "Juke"] },
+    { id: "honda", ar: "هوندا", en: "Honda", models: ["Civic", "CR-V", "Accord", "City"] },
+    { id: "mitsubishi", ar: "ميتسوبيشي", en: "Mitsubishi", models: ["Lancer", "Eclipse Cross", "Attrage", "Mirage"] },
+    { id: "mazda", ar: "مازدا", en: "Mazda", models: ["Mazda 3", "CX-5", "CX-30"] },
+    { id: "subaru", ar: "سوبارو", en: "Subaru", models: ["XV", "Forester", "Impreza"] },
+    { id: "suzuki", ar: "سوزوكي", en: "Suzuki", models: ["Swift", "Baleno", "Ertiga", "Ciaz", "Jimny", "Espresso"] },
+    { id: "hyundai", ar: "هيونداي", en: "Hyundai", models: ["Elantra (HD/CN7)", "Tucson", "Accent", "Creta"] },
+    { id: "kia", ar: "كيا", en: "Kia", models: ["Sportage", "Cerato / K3", "Pegas", "XCeed", "Sorento"] },
+    { id: "genesis", ar: "جينيسيس", en: "Genesis", models: ["G70", "G80", "GV70", "GV80"] },
+    { id: "mercedes-benz", ar: "مرسيدس بنز", en: "Mercedes-Benz", models: ["C-Class", "E-Class", "GLA", "GLC", "S-Class"] },
+    { id: "bmw", ar: "بي إم دبليو", en: "BMW", models: ["Series 3", "Series 5", "X1", "X3", "X5", "X7"] },
+    { id: "audi", ar: "أودي", en: "Audi", models: ["A4", "A6", "Q3", "Q5", "Q7", "Q8"] },
+    { id: "volkswagen", ar: "فولكس فاجن", en: "Volkswagen", models: ["Golf", "Passat", "Tiguan", "T-Roc"] },
+    { id: "skoda", ar: "سكودا", en: "Skoda", models: ["Octavia", "Kodiaq", "Karoq", "Kamiq", "Scala"] },
+    { id: "seat-cupra", ar: "سيات / كوبرا", en: "SEAT / Cupra", models: ["Ibiza", "Arona", "Leon", "Ateca", "Tarraco"] },
+    { id: "peugeot", ar: "بيجو", en: "Peugeot", models: ["301", "2008", "3008", "5008", "508"] },
+    { id: "renault", ar: "رينو", en: "Renault", models: ["Megane", "Duster", "Stepway", "Logan", "Austral"] },
+    { id: "citroen", ar: "ستروين", en: "Citroën", models: ["C3", "C3 Aircross", "C4", "C5 Aircross"] },
+    { id: "fiat", ar: "فيات", en: "Fiat", models: ["Tipo", "500", "500X"] },
+    { id: "alfa-romeo", ar: "ألفا روميو", en: "Alfa Romeo", models: ["Giulia", "Stelvio", "Tonale"] },
+    { id: "porsche", ar: "بورشه", en: "Porsche", models: ["911", "Cayenne", "Macan", "Panamera", "Taycan"] },
+    { id: "volvo", ar: "فولفو", en: "Volvo", models: ["XC40", "XC60", "XC90", "S60"] },
+    { id: "land-rover", ar: "لاند روفر", en: "Land Rover", models: ["Range Rover", "Range Rover Sport", "Defender", "Evoque"] },
+    { id: "jaguar", ar: "جاكوار", en: "Jaguar", models: ["F-Pace", "E-Pace", "XE", "XF"] },
+    { id: "mini", ar: "ميني", en: "Mini", models: ["Cooper", "Countryman"] },
+    { id: "mg", ar: "إم جي", en: "MG", models: ["MG5", "MG6", "ZS", "RX5", "HS", "GT"] },
+    { id: "chery", ar: "شيري", en: "Chery", models: ["Tiggo 3", "Tiggo 7", "Tiggo 8", "Arrizo 5"] },
+    { id: "byd", ar: "بي واي دي", en: "BYD", models: ["F3", "L3", "Song Plus", "Atto 3"] },
+    { id: "haval", ar: "هافال", en: "Haval", models: ["Jolion", "H6"] },
+    { id: "changan", ar: "شانجان", en: "Changan", models: ["Alsvin", "Eado", "CS35 Plus", "CS55 Plus", "UNI-T"] },
+    { id: "geely", ar: "جيلي", en: "Geely", models: ["Coolray", "Okavango", "GX3 Pro", "Geometry C"] },
+    { id: "jetour", ar: "جيتور", en: "Jetour", models: ["X70", "X70 Plus", "X90 Plus", "Dashing"] },
+    { id: "baic", ar: "بايك", en: "Baic", models: ["BJ40", "X3", "X7", "EU5"] },
+    { id: "bestune", ar: "بستيون", en: "Bestune", models: ["B70", "T33", "T55", "T77 Pro"] },
+    { id: "soueast", ar: "ساوايست", en: "Soueast", models: ["DX3", "DX7", "A5"] },
+    { id: "dfsk-dongfeng", ar: "دي إف إس كيه / دونج فينج", en: "DFSK / Dongfeng", models: ["Eagle 580", "Glory 330", "E1"] },
+    { id: "exeed", ar: "إكسيد", en: "Exeed", models: ["VX", "TXL", "LX"] },
+    { id: "jac", ar: "جاك", en: "JAC", models: ["JS2", "JS3", "JS4", "J7"] },
+    { id: "forthing", ar: "فورثينج", en: "Forthing", models: ["T5 EVO"] },
+    { id: "chevrolet", ar: "شيفروليه", en: "Chevrolet", models: ["Optra", "Aveo", "Captiva", "T-Series (Pickup)"] },
+    { id: "ford", ar: "فورد", en: "Ford", models: ["Focus", "EcoSport", "Kuga", "Ranger"] },
+    { id: "jeep", ar: "جيب", en: "Jeep", models: ["Grand Cherokee", "Renegade", "Wrangler"] },
+    { id: "ferrari", ar: "فيراري", en: "Ferrari", models: ["296 GTB", "SF90", "Roma", "Purosangue"] },
+    { id: "lamborghini", ar: "لامبورجيني", en: "Lamborghini", models: ["Urus", "Huracán", "Revuelto"] },
+    { id: "maserati", ar: "مازيراتي", en: "Maserati", models: ["Ghibli", "Levante", "Grecale"] },
+    { id: "rolls-royce", ar: "رولز رويس", en: "Rolls-Royce", models: ["Phantom", "Cullinan", "Ghost"] },
+    { id: "bentley", ar: "بنتلي", en: "Bentley", models: ["Continental GT", "Flying Spur", "Bentayga"] },
+    { id: "aston-martin", ar: "أستون مارتن", en: "Aston Martin", models: ["DBX", "Vantage", "DB12"] },
+    { id: "cadillac", ar: "كاديلاك", en: "Cadillac", models: [] },
+    { id: "gmc", ar: "جي إم سي", en: "GMC", models: [] },
+    { id: "buick", ar: "بيوك", en: "Buick", models: [] },
+    { id: "lincoln", ar: "لينكولن", en: "Lincoln", models: [] },
+    { id: "ram", ar: "رام", en: "RAM", models: [] },
+    { id: "dodge", ar: "دودج", en: "Dodge", models: [] },
+    { id: "chrysler", ar: "كرايسلر", en: "Chrysler", models: [] },
+    { id: "tesla", ar: "تسلا", en: "Tesla", models: [] },
+    { id: "rivian", ar: "ريفيان", en: "Rivian", models: [] },
+    { id: "lucid", ar: "لوسيد", en: "Lucid", models: [] },
+    { id: "opel", ar: "أوبل", en: "Opel", models: [] },
+    { id: "mclaren", ar: "ماكلارين", en: "McLaren", models: [] },
+    { id: "bugatti", ar: "بوجاتي", en: "Bugatti", models: [] },
+    { id: "polestar", ar: "بولستار", en: "Polestar", models: [] },
+    { id: "lexus", ar: "لكزس", en: "Lexus", models: [] },
+    { id: "acura", ar: "أكيورا", en: "Acura", models: [] },
+    { id: "infiniti", ar: "إنفينيتي", en: "Infiniti", models: [] },
+    { id: "nio", ar: "نيو", en: "NIO", models: [] },
+    { id: "xpeng", ar: "إكس بنج", en: "XPeng", models: [] },
+    { id: "li-auto", ar: "لي أوتو", en: "Li Auto", models: [] },
+    { id: "xiaomi-auto", ar: "شاومي", en: "Xiaomi Auto", models: [] }
+  ],
+
+  // Arabic names for models. Codes (CX-5, X5, 3008...) are written the same
+  // in Arabic, so they are not listed and show once.
+  modelsAr: {
+      "Corolla": "كورولا",
+      "Fortuner": "فورتشنر",
+      "Yaris": "ياريس",
+      "Rush": "راش",
+      "Belta": "بيلتا",
+      "Sunny": "صني",
+      "Sentra": "سنترا",
+      "Qashqai": "قشقاي",
+      "Juke": "جوك",
+      "Civic": "سيفيك",
+      "CR-V": "سي آر في",
+      "Accord": "أكورد",
+      "City": "سيتي",
+      "Lancer": "لانسر",
+      "Eclipse Cross": "إكليبس كروس",
+      "Attrage": "أتراج",
+      "Mirage": "ميراج",
+      "Mazda 3": "مازدا 3",
+      "CX-5": "سي إكس 5",
+      "CX-30": "سي إكس 30",
+      "XV": "إكس في",
+      "Forester": "فورستر",
+      "Impreza": "إمبريزا",
+      "Swift": "سويفت",
+      "Baleno": "بالينو",
+      "Ertiga": "إرتيجا",
+      "Ciaz": "سياز",
+      "Jimny": "جيمني",
+      "Espresso": "إسبريسو",
+      "Elantra (HD/CN7)": "إلنترا",
+      "Tucson": "توسان",
+      "Accent": "أكسنت",
+      "Creta": "كريتا",
+      "Sportage": "سبورتاج",
+      "Cerato / K3": "سيراتو / K3",
+      "Pegas": "بيجاس",
+      "XCeed": "إكس سيد",
+      "Sorento": "سورينتو",
+      "C-Class": "سي كلاس",
+      "E-Class": "إي كلاس",
+      "GLA": "جي إل إيه",
+      "GLC": "جي إل سي",
+      "S-Class": "إس كلاس",
+      "Series 3": "الفئة الثالثة",
+      "Series 5": "الفئة الخامسة",
+      "Golf": "جولف",
+      "Passat": "باسات",
+      "Tiguan": "تيجوان",
+      "T-Roc": "تي روك",
+      "Octavia": "أوكتافيا",
+      "Kodiaq": "كودياك",
+      "Karoq": "كاروك",
+      "Kamiq": "كاميك",
+      "Scala": "سكالا",
+      "Ibiza": "إيبيزا",
+      "Arona": "أرونا",
+      "Leon": "ليون",
+      "Ateca": "أتيكا",
+      "Tarraco": "تاراكو",
+      "Megane": "ميجان",
+      "Duster": "داستر",
+      "Stepway": "ستيب واي",
+      "Logan": "لوجان",
+      "Austral": "أوسترال",
+      "C3": "سي 3",
+      "C3 Aircross": "سي 3 إيركروس",
+      "C4": "سي 4",
+      "C5 Aircross": "سي 5 إيركروس",
+      "Tipo": "تيبو",
+      "Giulia": "جوليا",
+      "Stelvio": "ستيلفيو",
+      "Tonale": "تونالي",
+      "Cayenne": "كايين",
+      "Macan": "ماكان",
+      "Panamera": "باناميرا",
+      "Taycan": "تايكان",
+      "Range Rover": "رينج روفر",
+      "Range Rover Sport": "رينج روفر سبورت",
+      "Defender": "ديفندر",
+      "Evoque": "إيفوك",
+      "F-Pace": "إف بيس",
+      "E-Pace": "إي بيس",
+      "XE": "إكس إي",
+      "XF": "إكس إف",
+      "Cooper": "كوبر",
+      "Countryman": "كانتري مان",
+      "ZS": "زد إس",
+      "HS": "إتش إس",
+      "GT": "جي تي",
+      "Tiggo 3": "تيجو 3",
+      "Tiggo 7": "تيجو 7",
+      "Tiggo 8": "تيجو 8",
+      "Arrizo 5": "أريزو 5",
+      "Song Plus": "سونج بلس",
+      "Atto 3": "أتو 3",
+      "Jolion": "جوليون",
+      "Alsvin": "ألسفين",
+      "Eado": "إيدو",
+      "CS35 Plus": "CS35 بلس",
+      "CS55 Plus": "CS55 بلس",
+      "UNI-T": "يوني تي",
+      "Coolray": "كولراي",
+      "Okavango": "أوكافانجو",
+      "GX3 Pro": "GX3 برو",
+      "Geometry C": "جيومتري C",
+      "X70 Plus": "X70 بلس",
+      "X90 Plus": "X90 بلس",
+      "Dashing": "داشينج",
+      "T77 Pro": "T77 برو",
+      "Eagle 580": "إيجل 580",
+      "Glory 330": "جلوري 330",
+      "T5 EVO": "T5 إيفو",
+      "Optra": "أوبترا",
+      "Aveo": "أفيو",
+      "Captiva": "كابتيفا",
+      "T-Series (Pickup)": "تي سيريز (بيك أب)",
+      "Focus": "فوكس",
+      "EcoSport": "إيكوسبورت",
+      "Kuga": "كوجا",
+      "Ranger": "رينجر",
+      "Grand Cherokee": "جراند شيروكي",
+      "Renegade": "رينيجيد",
+      "Wrangler": "رانجلر",
+      "Roma": "روما",
+      "Purosangue": "بوروسانجي",
+      "Urus": "أوروس",
+      "Huracán": "هوراكان",
+      "Revuelto": "ريفويلتو",
+      "Ghibli": "جيبلي",
+      "Levante": "ليفانتي",
+      "Grecale": "جريكالي",
+      "Phantom": "فانتوم",
+      "Cullinan": "كولينان",
+      "Ghost": "جوست",
+      "Continental GT": "كونتيننتال GT",
+      "Flying Spur": "فلاينج سبير",
+      "Bentayga": "بنتايجا",
+      "Vantage": "فانتاج"
+  },
+
+  // Shown as quick chips at the top of the brand picker
+  popularBrands: ["toyota", "hyundai", "kia", "nissan", "chevrolet", "mg"],
+
+  yearFrom: 2000,
+  yearTo: 2027,
+
+  // Cities and areas.
+  // service: true  -> shows in the booking form (we only serve Cairo for now)
+  // Cairo areas follow the Cairo Governorate's official regions and districts
+  // (cairo.gov.eg), using the names people actually say, plus the new cities.
+  cities: [
+    {
+      id: "cairo", ar: "القاهرة", en: "Cairo", service: true,
+      areaGroups: [
+        { ar: "شرق القاهرة", en: "East Cairo", areas: [
+          { id: "heliopolis",   ar: "مصر الجديدة",  en: "Heliopolis" },
+          { id: "nasr-city",    ar: "مدينة نصر",    en: "Nasr City" },
+          { id: "nozha",        ar: "النزهة",       en: "El Nozha" },
+          { id: "ain-shams",    ar: "عين شمس",      en: "Ain Shams" },
+          { id: "matareya",     ar: "المطرية",      en: "El Matareya" },
+          { id: "salam",        ar: "السلام",       en: "El Salam" },
+          { id: "marg",         ar: "المرج",        en: "El Marg" }
+        ]},
+        { ar: "القاهرة الجديدة والمدن الجديدة", en: "New Cairo & new cities", areas: [
+          { id: "fifth-settlement", ar: "التجمع الخامس",  en: "Fifth Settlement" },
+          { id: "first-settlement", ar: "التجمع الأول",   en: "First Settlement" },
+          { id: "katameya",         ar: "القطامية",       en: "Katameya" },
+          { id: "rehab",            ar: "الرحاب",         en: "El Rehab" },
+          { id: "madinaty",         ar: "مدينتي",         en: "Madinaty" },
+          { id: "shorouk",          ar: "الشروق",         en: "El Shorouk" },
+          { id: "badr",             ar: "مدينة بدر",      en: "Badr City" },
+          { id: "new-capital",      ar: "العاصمة الإدارية الجديدة", en: "New Administrative Capital" }
+        ]},
+        { ar: "جنوب القاهرة", en: "South Cairo", areas: [
+          { id: "maadi",         ar: "المعادي",      en: "Maadi" },
+          { id: "mokattam",      ar: "المقطم",       en: "El Mokattam" },
+          { id: "old-cairo",     ar: "مصر القديمة",  en: "Old Cairo" },
+          { id: "sayeda-zeinab", ar: "السيدة زينب",  en: "El Sayeda Zeinab" },
+          { id: "khalifa",       ar: "الخليفة",      en: "El Khalifa" },
+          { id: "basatin",       ar: "البساتين",     en: "El Basatin" },
+          { id: "dar-el-salam",  ar: "دار السلام",   en: "Dar El Salam" },
+          { id: "tora",          ar: "طرة",          en: "Tora" },
+          { id: "maasara",       ar: "المعصرة",      en: "El Maasara" },
+          { id: "helwan",        ar: "حلوان",        en: "Helwan" },
+          { id: "tebbin",        ar: "التبين",       en: "El Tebbin" },
+          { id: "15-may",        ar: "15 مايو",      en: "15th of May City" }
+        ]},
+        { ar: "وسط وغرب القاهرة", en: "Downtown & West Cairo", areas: [
+          { id: "downtown",       ar: "وسط البلد",     en: "Downtown" },
+          { id: "zamalek",        ar: "الزمالك",       en: "Zamalek" },
+          { id: "garden-city",    ar: "جاردن سيتي",    en: "Garden City" },
+          { id: "abdeen",         ar: "عابدين",        en: "Abdeen" },
+          { id: "boulaq",         ar: "بولاق",         en: "Boulaq" },
+          { id: "azbakeya",       ar: "الأزبكية",      en: "El Azbakeya" },
+          { id: "mosky",          ar: "الموسكي",       en: "El Mosky" },
+          { id: "bab-el-shaaria", ar: "باب الشعرية",   en: "Bab El Shaaria" },
+          { id: "waily",          ar: "الوايلي",       en: "El Waily" },
+          { id: "darb-el-ahmar",  ar: "الدرب الأحمر",  en: "El Darb El Ahmar" },
+          { id: "gamaleya",       ar: "الجمالية",      en: "El Gamaleya" },
+          { id: "manshiyat-nasser", ar: "منشأة ناصر",  en: "Manshiyat Nasser" }
+        ]},
+        { ar: "شمال القاهرة", en: "North Cairo", areas: [
+          { id: "shubra",          ar: "شبرا",           en: "Shubra" },
+          { id: "hadayek-el-kobba", ar: "حدائق القبة",   en: "Hadayek El Kobba" },
+          { id: "zeitoun",         ar: "الزيتون",        en: "El Zeitoun" },
+          { id: "zawya-el-hamra",  ar: "الزاوية الحمراء", en: "El Zawya El Hamra" },
+          { id: "sharabiya",       ar: "الشرابية",       en: "El Sharabiya" },
+          { id: "rod-el-farag",    ar: "روض الفرج",      en: "Rod El Farag" },
+          { id: "sahel",           ar: "الساحل",         en: "El Sahel" },
+          { id: "amireya",         ar: "الأميرية",       en: "El Amireya" }
+        ]}
+      ]
+    },
+    // Cities below have branches but no online booking yet (service: false).
+    // The Locations page uses each branch's own area.
+    { id: "giza",       ar: "الجيزة",      en: "Giza",            service: false, areaGroups: [] },
+    { id: "alexandria", ar: "الإسكندرية",  en: "Alexandria",      service: false, areaGroups: [] },
+    { id: "tenth-ramadan", ar: "العاشر من رمضان", en: "10th of Ramadan", service: false, areaGroups: [] },
+    { id: "port-said",  ar: "بورسعيد",     en: "Port Said",       service: false, areaGroups: [] },
+    { id: "sharm",      ar: "شرم الشيخ",   en: "Sharm El Sheikh", service: false, areaGroups: [] }
+  ],
+
+  services: [
+    { id: "repair",  ar: "تصليح", en: "Repair" },
+    { id: "replace", ar: "تغيير", en: "Replace" },
+    { id: "unsure",  ar: "مش عارف", en: "Not sure" }
+  ],
+
+  // Working hours shown on every branch card (a branch's own `hours` overrides it)
+  branchHours: { ar: "من 10 صباحاً لـ 11 مساءً", en: "10 AM to 11 PM" },
+
+  // 21 branches (names from Drk_Branches.csv, addresses + map links from the Linktree).
+  // city: id from `cities` below. area: used by the Area filter.
+  // Optional (null = hidden on the card): address { ar, en }, hours { ar, en },
+  //   phone "01...", mapUrl "https://maps.app.goo.gl/..."
+  // Without mapUrl, "Directions" searches Google Maps for the address.
+  // Without phone, the card has no Call button.
+  locations: [
+    { code: 100, city: "cairo", name: { ar: "الميرغني", en: "El Merghany" },
+      area: { id: "heliopolis", ar: "مصر الجديدة", en: "Heliopolis" },
+      address: { ar: "84 شارع الميرغني، المنتزه، مصر الجديدة، القاهرة", en: "84 El Merghany St, El Montaza, Heliopolis, Cairo" },
+      hours: null, phone: null, mapUrl: "https://maps.app.goo.gl/ykDG9LyLLAaNSbkD7" },
+    { code: 125, city: "cairo", name: { ar: "أرابيلا بلازا", en: "Arabella Plaza" },
+      area: { id: "fifth-settlement", ar: "التجمع الخامس", en: "Fifth Settlement" },
+      address: { ar: "أرابيلا بلازا، القاهرة الجديدة 1، القاهرة", en: "Arabella Plaza, New Cairo 1, Cairo" },
+      hours: null, phone: null, mapUrl: "https://maps.app.goo.gl/bkXES8qR1Qc5yAP8A" },
+    { code: 102, city: "cairo", name: { ar: "فرست مول إكسبريس", en: "First Mall Express" },
+      area: { id: "first-settlement", ar: "التجمع الأول", en: "First Settlement" },
+      address: { ar: "فرست مول، القاهرة الجديدة 1، القاهرة", en: "First Mall, New Cairo 1, Cairo" },
+      hours: null, phone: null, mapUrl: "https://maps.app.goo.gl/Tz7tMF38xgExSuQe6" },
+    { code: 104, city: "cairo", name: { ar: "سيتي ستارز", en: "City Stars" },
+      area: { id: "nasr-city", ar: "مدينة نصر", en: "Nasr City" },
+      address: { ar: "سيتي ستارز مول، جراج الدور الثاني تحت الأرض (K21)، مدينة نصر، القاهرة", en: "CityStars Mall, Parking -2 (K21), Nasr City, Cairo" },
+      hours: null, phone: null, mapUrl: "https://maps.app.goo.gl/fSHfaYQstujLMQqi9" },
+    { code: 103, city: "cairo", name: { ar: "مدينة نصر (جنينة مول)", en: "Nasr City (Genena Mall)" },
+      area: { id: "nasr-city", ar: "مدينة نصر", en: "Nasr City" },
+      address: { ar: "جنينة مول، 6 شارع عبد المنعم سند، مدينة نصر، القاهرة", en: "Genena Mall, 6 Abdel Moneim Sanad St, Nasr City, Cairo" },
+      hours: null, phone: null, mapUrl: "https://maps.app.goo.gl/4VbX7u4HrRKEBeiz6" },
+    { code: 122, city: "cairo", name: { ar: "عمار بن ياسر", en: "Ammar Ibn Yasser" },
+      area: { id: "nozha", ar: "النزهة", en: "El Nozha" },
+      address: { ar: "1 شارع هلال بن أمية، النزهة، القاهرة", en: "1 Hilal Bin Omaya St, El Nozha, Cairo" },
+      hours: null, phone: null, mapUrl: "https://maps.app.goo.gl/a2Mvkwf4YbqojxXm7" },
+    { code: 105, city: "cairo", name: { ar: "منشية التحرير", en: "Manshia El Tahrir" },
+      area: { id: "ain-shams", ar: "عين شمس", en: "Ain Shams" },
+      address: { ar: "83 منشية التحرير، عين شمس، القاهرة", en: "83 Manshiyat El Tahrir, Ain Shams, Cairo" },
+      hours: null, phone: null, mapUrl: "https://maps.app.goo.gl/G3scuDBLunf4zMdR6" },
+    { code: 106, city: "cairo", name: { ar: "المقطم", en: "El Mokattam" },
+      area: { id: "mokattam", ar: "المقطم", en: "El Mokattam" },
+      address: { ar: "شارع 9، الأباجية، المقطم، القاهرة", en: "Street 9, El Abageya, El Mokattam, Cairo" },
+      hours: null, phone: null, mapUrl: "https://maps.app.goo.gl/oHYBpkM29uvHf6i17" },
+    { code: 123, city: "cairo", name: { ar: "مدينتي (كرافت زون)", en: "Madinaty (Craft Zone)" },
+      area: { id: "madinaty", ar: "مدينتي", en: "Madinaty" },
+      address: { ar: "كرافت زون، مدينتي، القاهرة الجديدة", en: "Craft Zone, Madinaty, New Cairo" },
+      hours: null, phone: null, mapUrl: "https://maps.app.goo.gl/J8tGBjMyswsa5STd7" },
+    { code: 128, city: "cairo", name: { ar: "الشروق", en: "El Shorouk" },
+      area: { id: "shorouk", ar: "الشروق", en: "El Shorouk" },
+      address: { ar: "شرق مدينة نصر، الشروق، القاهرة", en: "East Nasr City, El Shorouk, Cairo" },
+      hours: null, phone: null, mapUrl: "https://maps.app.goo.gl/bYF7QfEemrzQ5hdF7" },
+    { code: 107, city: "cairo", name: { ar: "المعادي (ذا كورتيارد)", en: "El Maadi (The Courtyard)" },
+      area: { id: "maadi", ar: "المعادي", en: "Maadi" },
+      address: { ar: "2/13 زهراء المعادي، البساتين، القاهرة", en: "2/13 Zahraa El Maadi, El Basatin, Cairo" },
+      hours: null, phone: null, mapUrl: "https://maps.app.goo.gl/8HNcY7EVSS3JS21U6" },
+    { code: 108, city: "cairo", name: { ar: "زهراء المعادي", en: "Zahraa El Maadi" },
+      area: { id: "maadi", ar: "المعادي", en: "Maadi" },
+      address: { ar: "2/13 زهراء المعادي، البساتين، القاهرة", en: "2/13 Zahraa El Maadi, El Basatin, Cairo" },
+      hours: null, phone: null, mapUrl: "https://maps.app.goo.gl/hXWDD4x4FvsdErdi8" },
+    { code: 110, city: "giza", name: { ar: "المهندسين", en: "El Mohandessin" },
+      area: { id: "mohandessin", ar: "المهندسين", en: "Mohandessin" },
+      address: { ar: "73 شارع جامعة الدول العربية، ميت عقبة، العجوزة، الجيزة", en: "73 Gameat El Dewal El Arabeya St, Mit Okba, Agouza, Giza" },
+      hours: null, phone: null, mapUrl: "https://maps.app.goo.gl/kzzwSFsa1pA8MZnSA" },
+    { code: 127, city: "giza", name: { ar: "الشيخ زايد (إسبانيا بلازا)", en: "Sheikh Zayed (Espana Plaza)" },
+      area: { id: "sheikh-zayed", ar: "الشيخ زايد", en: "Sheikh Zayed" },
+      address: { ar: "مول بلازا إسبانيا، ثان الشيخ زايد، الجيزة", en: "Plaza Espana Mall, Second Sheikh Zayed, Giza" },
+      hours: null, phone: null, mapUrl: "https://maps.app.goo.gl/3CCZ79whAuoUauxz9" },
+    { code: 118, city: "giza", name: { ar: "حدائق الأهرام", en: "Hadayek El Ahram" },
+      area: { id: "hadayek-el-ahram", ar: "حدائق الأهرام", en: "Hadayek El Ahram" },
+      address: { ar: "بوابة أحمس (الثانية الجديدة)، الهرم، الجيزة", en: "Ahmos Gate (New Second), El Haram, Giza" },
+      hours: null, phone: null, mapUrl: "https://maps.app.goo.gl/Mb68MHdQeB2dhGfx7" },
+    { code: 112, city: "giza", name: { ar: "6 أكتوبر", en: "6th of October" },
+      area: { id: "october", ar: "6 أكتوبر", en: "6th of October" },
+      address: { ar: "شارع 40، الحي الأول، 6 أكتوبر، الجيزة", en: "Street 40, First District, 6th of October, Giza" },
+      hours: null, phone: null, mapUrl: "https://maps.app.goo.gl/f85ZorHaCZPY6JwZ7" },
+    { code: 114, city: "alexandria", name: { ar: "ميامي", en: "Miami" },
+      area: { id: "miami", ar: "ميامي", en: "Miami" },
+      address: { ar: "شارع محمود العيسوي، سيدي بشر بحري، المنتزه 2، الإسكندرية", en: "Mahmoud El Esawy St, Sidi Bishr Bahri, Montaza 2, Alexandria" },
+      hours: null, phone: null, mapUrl: "https://maps.app.goo.gl/Cy8jFSF2Qzet5d647" },
+    { code: 113, city: "alexandria", name: { ar: "أبيس", en: "Abis" },
+      area: { id: "abis", ar: "أبيس", en: "Abis" },
+      address: { ar: "الطريق الدائري، أبيس، محرم بك، الإسكندرية", en: "Ring Road, Abis, Moharam Bek, Alexandria" },
+      hours: null, phone: null, mapUrl: "https://maps.app.goo.gl/Bi3FSUPhxGidSdaC8" },
+    { code: null, city: "tenth-ramadan", name: { ar: "العاشر من رمضان", en: "10th of Ramadan" },
+      area: { id: "tenth-ramadan", ar: "العاشر من رمضان", en: "10th of Ramadan" },
+      address: { ar: "السينيكو الأردنية، مدينة العاشر من رمضان، الشرقية", en: "Jordanian Senico, 10th of Ramadan City, Sharqia" },
+      hours: null, phone: null, mapUrl: "https://maps.app.goo.gl/VuiLuybnQY6AqSJg8" },
+    { code: 116, city: "port-said", name: { ar: "بورسعيد", en: "Port Said" },
+      area: { id: "port-fouad", ar: "بورفؤاد", en: "Port Fouad" },
+      address: { ar: "مدينة بورفؤاد، بورسعيد", en: "Port Fouad City, Port Said" },
+      hours: null, phone: null, mapUrl: "https://maps.app.goo.gl/YqGFiEThKosLSDfN8" },
+    { code: 115, city: "sharm", name: { ar: "شرم الشيخ", en: "Sharm El Sheikh" },
+      area: { id: "sharm", ar: "شرم الشيخ", en: "Sharm El Sheikh" },
+      address: { ar: "شرم الشيخ، جنوب سيناء", en: "Sharm El Sheikh, South Sinai" },
+      hours: null, phone: null, mapUrl: "https://maps.app.goo.gl/XHSUebEgFUthGJ1C7" }
+  ],
+
+  slots: [
+    { id: "morning",   ar: "الصبح",  en: "Morning",   hours: "9 - 12" },
+    { id: "afternoon", ar: "الضهر",  en: "Afternoon", hours: "12 - 4" },
+    { id: "evening",   ar: "بالليل", en: "Evening",   hours: "4 - 8" }
+  ]
+};
+
+/* Map pins for the split Locations page (locations-2.html): [latitude, longitude]
+   APPROXIMATE positions from the area/address. To make a pin exact: in Google Maps
+   right-click the branch > click the numbers at the top to copy them, then paste here. */
+DK.data.locationGeo = {
+  100: [30.0915, 31.3245],  // El Merghany, Heliopolis
+  125: [30.0235, 31.4330],  // Arabella Plaza, Fifth Settlement
+  102: [30.0567, 31.4135],  // First Mall Express, First Settlement
+  104: [30.0730, 31.3460],  // City Stars, Nasr City
+  103: [30.0560, 31.3434],  // Genena Mall, Nasr City
+  122: [30.1010, 31.3335],  // Ammar Ibn Yasser, El Nozha
+  105: [30.1270, 31.3330],  // Manshia El Tahrir, Ain Shams
+  106: [30.0245, 31.2725],  // El Mokattam (Abageya)
+  123: [30.0950, 31.6230],  // Madinaty Craft Zone
+  128: [30.1360, 31.6110],  // El Shorouk
+  107: [29.9700, 31.3080],  // El Maadi (The Courtyard)
+  108: [29.9688, 31.3102],  // Zahraa El Maadi
+  110: [30.0560, 31.2005],  // El Mohandessin
+  127: [30.0425, 30.9745],  // Sheikh Zayed (Plaza Espana)
+  118: [29.9820, 31.1080],  // Hadayek El Ahram
+  112: [29.9600, 30.9350],  // 6th of October
+  114: [31.2710, 29.9990],  // Miami, Alexandria
+  113: [31.2000, 29.9800],  // Abis, Alexandria
+  116: [31.2500, 32.3200],  // Port Fouad, Port Said
+  115: [27.9150, 34.3300],  // Sharm El Sheikh
+  "tenth-ramadan": [30.2950, 31.7450]  // 10th of Ramadan (branch has no code, keyed by city)
+};
